@@ -1,0 +1,28 @@
+{
+  "name": "bgremove",
+  "version": "1.0.0",
+  "description": "Remove image backgrounds",
+  "keywords": [
+    "photo"
+  ],
+  "homepage": "https://github.com/conzar-s/bgremove#readme",
+  "bugs": {
+    "url": "https://github.com/conzar-s/bgremove/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/conzar-s/bgremove.git"
+  },
+  "license": "BSD-2-Clause",
+  "author": "Conzer",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "onnxruntime-web": "^1.31.1"
+  }
+}
