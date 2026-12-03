@@ -1,0 +1,42 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Stage static site
+        run: |
+          mkdir -p dist
+          cp index.html style.css app.mjs segment.mjs u2netp.onnx LICENSE LICENSE-lucide LICENSE-u2net dist/
+          cp node_modules/bootstrap/dist/css/bootstrap.min.css dist/bootstrap.css
+          cp node_modules/onnxruntime-web/dist/ort.wasm.min.mjs dist/
+          cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{mjs,wasm} dist/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

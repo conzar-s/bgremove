@@ -7,7 +7,9 @@ let session;
 
 self.onmessage = async ({ data: pixels }) => {
   try {
-    session ??= await ort.InferenceSession.create('./u2netp.onnx', { executionProviders: ['wasm'] });
+    session ??= await ort.InferenceSession.create(new URL('./u2netp.onnx', import.meta.url).href, {
+      executionProviders: ['wasm'],
+    });
     let peak = 1;
     for (let i = 0; i < pixels.length; i += 4) {
       peak = Math.max(peak, pixels[i], pixels[i + 1], pixels[i + 2]);
